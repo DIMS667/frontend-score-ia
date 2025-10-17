@@ -1,0 +1,143 @@
+// Statuts des demandes
+export const DEMAND_STATUS = {
+  DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED',
+  IN_ANALYSIS: 'IN_ANALYSIS',
+  PENDING_ANALYST: 'PENDING_ANALYST',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED',
+};
+
+export const DEMAND_STATUS_LABELS = {
+  DRAFT: 'Brouillon',
+  SUBMITTED: 'Soumise',
+  IN_ANALYSIS: 'En analyse',
+  PENDING_ANALYST: 'En attente analyste',
+  APPROVED: 'Approuvée',
+  REJECTED: 'Rejetée',
+  CANCELLED: 'Annulée',
+};
+
+export const DEMAND_STATUS_COLORS = {
+  DRAFT: 'bg-gray-100 text-gray-800',
+  SUBMITTED: 'bg-blue-100 text-blue-800',
+  IN_ANALYSIS: 'bg-yellow-100 text-yellow-800',
+  PENDING_ANALYST: 'bg-orange-100 text-orange-800',
+  APPROVED: 'bg-green-100 text-green-800',
+  REJECTED: 'bg-red-100 text-red-800',
+  CANCELLED: 'bg-gray-100 text-gray-800',
+};
+
+// Types de crédit
+export const CREDIT_TYPES = {
+  CONSUMPTION: 'CONSUMPTION',
+  REAL_ESTATE: 'REAL_ESTATE',
+  AUTO: 'AUTO',
+  BUSINESS: 'BUSINESS',
+};
+
+export const CREDIT_TYPE_LABELS = {
+  CONSUMPTION: 'Crédit à la consommation',
+  REAL_ESTATE: 'Crédit immobilier',
+  AUTO: 'Crédit automobile',
+  BUSINESS: 'Crédit professionnel',
+};
+
+// Niveaux de risque
+export const RISK_LEVELS = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  VERY_HIGH: 'VERY_HIGH',
+};
+
+export const RISK_LEVEL_LABELS = {
+  LOW: 'Risque Faible',
+  MEDIUM: 'Risque Modéré',
+  HIGH: 'Risque Élevé',
+  VERY_HIGH: 'Risque Très Élevé',
+};
+
+export const RISK_LEVEL_COLORS = {
+  LOW: 'text-green-600',
+  MEDIUM: 'text-yellow-600',
+  HIGH: 'text-orange-600',
+  VERY_HIGH: 'text-red-600',
+};
+
+// Types de documents
+export const DOCUMENT_TYPES = {
+  CNI: 'CNI',
+  PAYSLIP: 'PAYSLIP',
+  PROOF_OF_ADDRESS: 'PROOF_OF_ADDRESS',
+  BANK_STATEMENT: 'BANK_STATEMENT',
+  OTHER: 'OTHER',
+};
+
+export const DOCUMENT_TYPE_LABELS = {
+  CNI: 'Carte Nationale d\'Identité',
+  PAYSLIP: 'Bulletin de salaire',
+  PROOF_OF_ADDRESS: 'Justificatif de domicile',
+  BANK_STATEMENT: 'Relevé bancaire',
+  OTHER: 'Autre',
+};
+
+// Rôles utilisateurs
+export const USER_ROLES = {
+  CLIENT: 'CLIENT',
+  AGENT: 'AGENT',
+};
+
+// Limites
+export const LIMITS = {
+  MAX_FILE_SIZE: 5 * 1024 * 1024, // 5MB
+  MAX_FILES_PER_DEMAND: 10,
+  MIN_CREDIT_AMOUNT: 100000,
+  MAX_CREDIT_AMOUNT: 100000000,
+  MIN_DURATION_MONTHS: 6,
+  MAX_DURATION_MONTHS: 360,
+};
+
+// Routes
+export const ROUTES = {
+  // Public
+  HOME: '/',
+  LOGIN: '/login',
+  REGISTER: '/register',
+  
+  // Client
+  CLIENT_DASHBOARD: '/client/dashboard',
+  CLIENT_NEW_DEMAND: '/client/demands/new',
+  CLIENT_MY_DEMANDS: '/client/demands',
+  CLIENT_DEMAND_DETAIL: '/client/demands/:id',
+  CLIENT_PROFILE: '/client/profile',
+  
+  // Agent
+  AGENT_DASHBOARD: '/agent/dashboard',
+  AGENT_DEMANDS_LIST: '/agent/demands',
+  AGENT_DEMAND_REVIEW: '/agent/demands/:id',
+  AGENT_REPORTS: '/agent/reports',
+  AGENT_SETTINGS: '/agent/settings',
+};
+
+// Messages
+export const MESSAGES = {
+  SUCCESS: {
+    LOGIN: 'Connexion réussie !',
+    REGISTER: 'Inscription réussie !',
+    DEMAND_CREATED: 'Demande créée avec succès',
+    DEMAND_SUBMITTED: 'Demande soumise avec succès',
+    DEMAND_APPROVED: 'Demande approuvée',
+    DEMAND_REJECTED: 'Demande rejetée',
+    DOCUMENT_UPLOADED: 'Document uploadé avec succès',
+    PROFILE_UPDATED: 'Profil mis à jour',
+  },
+  ERROR: {
+    GENERIC: 'Une erreur est survenue',
+    LOGIN_FAILED: 'Identifiants invalides',
+    NETWORK: 'Erreur de connexion au serveur',
+    FILE_TOO_LARGE: 'Fichier trop volumineux (max 5MB)',
+    UNAUTHORIZED: 'Accès non autorisé',
+  },
+};

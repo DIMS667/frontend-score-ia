@@ -13,10 +13,11 @@ const demandService = {
     return response.data;
   },
 
-  // Créer une nouvelle demande
+  // NOUVEAU WORKFLOW : Créer une demande directement avec statut PENDING_ANALYST
   createDemand: async (demandData) => {
     const response = await api.post('/demands/', demandData);
     return response.data;
+    // Plus besoin de .submit() ensuite - la demande est directement créée avec le bon statut
   },
 
   // Mettre à jour une demande
@@ -25,21 +26,23 @@ const demandService = {
     return response.data;
   },
 
-  // Soumettre une demande
-  submitDemand: async (id) => {
-    const response = await api.post(`/demands/${id}/submit/`);
-    return response.data;
-  },
+  // SUPPRIMÉ : submitDemand() - plus nécessaire avec le nouveau workflow
 
-  // Approuver une demande (Agent)
+  // Approuver une demande (Agent uniquement)
   approveDemand: async (id, approvalData) => {
     const response = await api.post(`/demands/${id}/approve/`, approvalData);
     return response.data;
   },
 
-  // Rejeter une demande (Agent)
+  // Rejeter une demande (Agent uniquement)
   rejectDemand: async (id, rejectionData) => {
     const response = await api.post(`/demands/${id}/reject/`, rejectionData);
+    return response.data;
+  },
+
+  // Annuler une demande (Client uniquement)
+  cancelDemand: async (id) => {
+    const response = await api.post(`/demands/${id}/cancel/`);
     return response.data;
   },
 
@@ -70,6 +73,24 @@ const demandService = {
     const response = await api.get('/demands/documents/', {
       params: { demand_id: demandId },
     });
+    return response.data;
+  },
+
+  // Statistiques pour dashboard
+  getStatistics: async () => {
+    const response = await api.get('/demands/statistics/');
+    return response.data;
+  },
+
+  // Export de demandes
+  exportDemands: async (params = {}) => {
+    const response = await api.get('/demands/export/', { params });
+    return response.data;
+  },
+
+  // Récupérer l'historique des modifications d'une demande
+  getDemandHistory: async (id) => {
+    const response = await api.get(`/demands/${id}/history/`);
     return response.data;
   },
 };

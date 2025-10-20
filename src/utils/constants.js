@@ -1,32 +1,26 @@
-// Statuts des demandes
+// Statuts des demandes - WORKFLOW CORRIGÉ
 export const DEMAND_STATUS = {
-  DRAFT: 'DRAFT',
-  SUBMITTED: 'SUBMITTED',
-  IN_ANALYSIS: 'IN_ANALYSIS',
   PENDING_ANALYST: 'PENDING_ANALYST',
   APPROVED: 'APPROVED',
   REJECTED: 'REJECTED',
   CANCELLED: 'CANCELLED',
+  // SUPPRIMÉ : DRAFT, SUBMITTED, IN_ANALYSIS
 };
 
 export const DEMAND_STATUS_LABELS = {
-  DRAFT: 'Brouillon',
-  SUBMITTED: 'Soumise',
-  IN_ANALYSIS: 'En analyse',
-  PENDING_ANALYST: 'En attente analyste',
+  PENDING_ANALYST: 'En attente d\'analyse',
   APPROVED: 'Approuvée',
   REJECTED: 'Rejetée',
   CANCELLED: 'Annulée',
+  // SUPPRIMÉ : les anciens statuts
 };
 
 export const DEMAND_STATUS_COLORS = {
-  DRAFT: 'bg-gray-100 text-gray-800',
-  SUBMITTED: 'bg-blue-100 text-blue-800',
-  IN_ANALYSIS: 'bg-yellow-100 text-yellow-800',
   PENDING_ANALYST: 'bg-orange-100 text-orange-800',
   APPROVED: 'bg-green-100 text-green-800',
   REJECTED: 'bg-red-100 text-red-800',
   CANCELLED: 'bg-gray-100 text-gray-800',
+  // SUPPRIMÉ : les anciens statuts
 };
 
 // Types de crédit
@@ -83,6 +77,25 @@ export const DOCUMENT_TYPE_LABELS = {
   OTHER: 'Autre',
 };
 
+// Recommandations IA
+export const AI_RECOMMENDATIONS = {
+  AUTO_APPROVE: 'AUTO_APPROVE',
+  MANUAL_REVIEW: 'MANUAL_REVIEW',
+  AUTO_REJECT: 'AUTO_REJECT',
+};
+
+export const AI_RECOMMENDATION_LABELS = {
+  AUTO_APPROVE: 'Approbation recommandée',
+  MANUAL_REVIEW: 'Examen manuel requis',
+  AUTO_REJECT: 'Rejet recommandé',
+};
+
+export const AI_RECOMMENDATION_COLORS = {
+  AUTO_APPROVE: 'text-green-600',
+  MANUAL_REVIEW: 'text-yellow-600',
+  AUTO_REJECT: 'text-red-600',
+};
+
 // Rôles utilisateurs
 export const USER_ROLES = {
   CLIENT: 'CLIENT',
@@ -118,6 +131,8 @@ export const ROUTES = {
   AGENT_DEMANDS_LIST: '/agent/demands',
   AGENT_DEMAND_REVIEW: '/agent/demands/:id',
   AGENT_REPORTS: '/agent/reports',
+  AGENT_RULES: '/agent/rules',
+  AGENT_AUDIT: '/agent/audit',
   AGENT_SETTINGS: '/agent/settings',
 };
 
@@ -126,11 +141,11 @@ export const MESSAGES = {
   SUCCESS: {
     LOGIN: 'Connexion réussie !',
     REGISTER: 'Inscription réussie !',
-    DEMAND_CREATED: 'Demande créée avec succès',
-    DEMAND_SUBMITTED: 'Demande soumise avec succès',
+    DEMAND_CREATED: 'Demande soumise avec succès',
     DEMAND_APPROVED: 'Demande approuvée',
     DEMAND_REJECTED: 'Demande rejetée',
-    DOCUMENT_UPLOADED: 'Document uploadé avec succès',
+    DEMAND_CANCELLED: 'Demande annulée',
+    DOCUMENT_UPLOADED: 'Document ajouté avec succès',
     PROFILE_UPDATED: 'Profil mis à jour',
   },
   ERROR: {
@@ -139,5 +154,45 @@ export const MESSAGES = {
     NETWORK: 'Erreur de connexion au serveur',
     FILE_TOO_LARGE: 'Fichier trop volumineux (max 5MB)',
     UNAUTHORIZED: 'Accès non autorisé',
+    DEMAND_NOT_FOUND: 'Demande introuvable',
+    INVALID_STATUS: 'Statut de demande invalide',
   },
 };
+
+// Types de notifications
+export const NOTIFICATION_TYPES = {
+  DEMAND_SUBMITTED: 'DEMAND_SUBMITTED',
+  DEMAND_APPROVED: 'DEMAND_APPROVED',
+  DEMAND_REJECTED: 'DEMAND_REJECTED',
+  DEMAND_CANCELLED: 'DEMAND_CANCELLED',
+  NEW_DEMAND_FOR_REVIEW: 'NEW_DEMAND_FOR_REVIEW',
+  DOCUMENT_UPLOADED: 'DOCUMENT_UPLOADED',
+};
+
+// Étapes du workflow
+export const WORKFLOW_STEPS = [
+  {
+    key: 'submit',
+    label: 'Soumission',
+    description: 'Le client remplit le formulaire et ajoute les documents',
+    icon: 'FileText',
+  },
+  {
+    key: 'analysis',
+    label: 'Analyse automatique',
+    description: 'Le système calcule automatiquement le score de crédit',
+    icon: 'Brain',
+  },
+  {
+    key: 'review',
+    label: 'Examen agent',
+    description: 'Un agent examine la demande et prend une décision',
+    icon: 'User',
+  },
+  {
+    key: 'decision',
+    label: 'Décision finale',
+    description: 'Le client reçoit la réponse (approuvée ou rejetée)',
+    icon: 'CheckCircle',
+  },
+];
